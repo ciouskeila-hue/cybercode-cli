@@ -1,0 +1,21 @@
+CyberCode CLI
+=============
+
+CyberCode CLI is a rebranded distribution of Claw Code:
+
+  https://github.com/ultraworkers/claw-code
+  Version: v0.1.210 (commit 2bf0872)
+  License: MIT License
+
+Copyright (c) 2026 UltraWorkers and Claw Code contributors
+
+The original MIT copyright and permission notices are retained in
+the LICENSE file, as required by that license.
+
+Changes in this distribution:
+  - Product name and documentation rebranded to CyberCode CLI
+  - Primary binary renamed to `cybercode` (`claw` kept as an alias)
+  - Installer, CI, and release artifacts renamed accordingly
+  - Upstream agent-session artifacts (.omx/, .claude/sessions/,
+    .port_sessions/, board/roadmap dumps, screenshots) removed
+  - The previous CyberCode codebase removed in its entirety

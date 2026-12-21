@@ -1,0 +1,27 @@
+__pycache__/
+archive/
+.omx/
+.clawd-agents/
+# Claude Code local artifacts
+.claude/settings.local.json
+.claude/sessions/
+# Claw Code local artifacts
+.claw/settings.local.json
+.claw/sessions/
+.claw/rules.local/
+.clawhip/
+status-help.txt
+# Legacy Python port session scratch artifacts
+.port_sessions/
+# Local agent session state
+.gjc/
+# Nix build outputs and direnv
+.envrc.local
+result
+result-*
+.DS_Store
+
+# agent session artifacts
+.omx/
+.claude/sessions/
+.port_sessions/

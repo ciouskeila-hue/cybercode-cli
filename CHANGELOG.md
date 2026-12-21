@@ -1,0 +1,1475 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [0.1.210] - 2026-12-21
+
+### Fixed
+
+- Streamed Markdown now measures a deferred metadata block boundary before retiring the opener that a closing delimiter line closes, keeping dashes and fences after a nested list item and empty quote item in one block and matching one-shot rendering (#3884)
+
+## [0.1.209] - 2026-12-21
+
+### Fixed
+
+- Streamed Markdown now treats an empty list item as unable to span a blank line, so a following indented ordered item and code fence stay in the same block and match one-shot rendering (#3882)
+
+## [0.1.208] - 2026-12-21
+
+### Fixed
+
+- Streamed Markdown now preserves the quoted list-item content indent across lazy quote continuation lines, so an indented thematic break after a dash and quoted fence stays inside the open code block and matches one-shot rendering (#3880)
+
+## [0.1.207] - 2026-12-21
+
+### Fixed
+
+- Streamed Markdown now keeps an indented dash and thematic break inside an open code block after a quoted list-item fence, matching one-shot rendering instead of splitting the block (#3878)
+
+### Docs
+
+- Documented BullModel as an OpenAI-compatible provider in `docs/local-openai-compatible-providers.md` (#3877)
+
+## [0.1.206] - 2026-12-21
+
+### Fixed
+
+- Streamed Markdown now clears the open blockquote paragraph state when a nested list item closes, so a dedented line after the quoted list item ends the container and keeps the following indented code fence in the same block instead of splitting it (#3875)
+
+## [0.1.205] - 2026-12-21
+
+### Fixed
+
+- Streamed Markdown now matches one-shot rendering for a thematic break line after a nested list item inside an ordered list and an empty ordered quote item, allowing a metadata block opener when the line indentation is less than the list paragraph term indent (#3873)
+
+## [0.1.204] - 2026-12-21
+
+### Fixed
+
+- Streamed Markdown now treats a fenced code block inside an ordered list item blockquote as a non-paragraph nested block, so the fence sequence after it no longer streams an extra empty code block (#3871)
+
+## [0.1.203] - 2026-12-21
+
+### Fixed
+
+- Streamed Markdown now renders a link reference definition line after an open paragraph as paragraph continuation text, matching one-shot rendering instead of dropping the line (#3869)
+
+## [0.1.202] - 2026-12-21
+
+### Fixed
+
+- Streamed Markdown now keeps indented content inside an open blockquote paragraph, so a nested ordered list item after a tab-indented quote fence and HTML close tag streams with the same indentation as one-shot rendering (#3866)
+
+## [0.1.201] - 2026-12-21
+
+### Fixed
+
+- Streamed Markdown now derives blockquote paragraph state from a list item content that starts a quote, so a separator after quote content and an HTML close tag streams like one-shot rendering without a spurious dashes block (#3864)
+
+## [0.1.200] - 2026-12-21
+
+### Fixed
+
+- Streamed Markdown now detects footnote definitions using indentation relative to the open list container, so a footnote definition inside a nested list streams like one-shot rendering and a following table row is not separated by a stray blank line (#3862)
+
+## [0.1.199] - 2026-12-21
+
+### Fixed
+
+- Streamed Markdown no longer treats a line after a reference definition as a setext heading underline, so an indented close tag after a blockquote, reference definition, and list streams unindented like one-shot rendering (#3860)
+
+## [0.1.198] - 2026-12-21
+
+### Fixed
+
+- Streamed Markdown now treats a reference definition as a lazy continuation anchor, so a nested list item after a blockquote, reference definition, and table renders with the same indentation as one-shot rendering (#3858)
+
+## [0.1.197] - 2026-12-20
+
+### Fixed
+
+- Streamed Markdown now keeps ordered-list numbering across an empty nested list item and fenced block, so a following item is numbered 2 as in one-shot rendering (#3856)
+
+## [0.1.196] - 2026-12-20
+
+### Fixed
+
+- Streamed Markdown now lowers the container indent when a line closes a nested list item, so a following tab-indented blockquote and fence render the same as one-shot rendering (#3854)
+
+## [0.1.195] - 2026-12-20
+
+### Fixed
+
+- Streamed Markdown now finds the open paragraph through nested list items when deciding lazy continuation, so a tab-indented separator after an ordered nested list and whitespace line renders as plain text, matching one-shot rendering (#3852)
+
+## [0.1.194] - 2026-12-20
+
+### Fixed
+
+- Streamed Markdown now ends list containers correctly when a line after a quoted nested list is dedented or indented into an indented code block, so a table row after a fence streams identically to one-shot rendering (#3850)
+
+## [0.1.193] - 2026-12-20
+
+### Fixed
+
+- Streamed Markdown now checks lazy list continuation against the surviving list container indent, so a tab-only line inside a fenced code block after nested lists streams identically to one-shot rendering (#3848)
+
+## [0.1.192] - 2026-12-20
+
+### Fixed
+
+- Streamed Markdown now measures HTML block openers against the surviving list container, so a dedented list item and following tab-indented blockquote after an indented HTML tag inside a list item stream identically to one-shot rendering (#3846)
+
+## [0.1.191] - 2026-12-20
+
+### Fixed
+
+- Streamed Markdown now detects HTML block openers inside list and definition item content consistently with one-shot parsing, so an indented fence after an HTML comment block stays closed and streaming matches one-shot rendering (#3844)
+
+## [0.1.190] - 2026-12-20
+
+### Fixed
+
+- Streamed Markdown now treats tab-indented HTML block openers inside a list item as block starts, so inline HTML after an ordered list item with an empty blockquote and whitespace lines streams identically to one-shot rendering (#3842)
+
+## [0.1.189] - 2026-12-20
+
+### Fixed
+
+- Streamed Markdown no longer adds a stray blank line before content that interrupts a fence after an ordered list item containing an empty blockquote and an indented list item; streaming now matches one-shot rendering (#3840)
+
+## [0.1.188] - 2026-12-20
+
+### Fixed
+
+- Updated the Markdown parser dependency to 0.13.6 so rendering no longer panics on inputs such as a list containing a reference definition followed by a blank tab line; also removes stray blank lines around reference definitions inside lists and blockquotes (#3838)
+
+## [0.1.187] - 2026-12-20
+
+### Fixed
+
+- Streamed Markdown now keeps an indented code block intact after empty nested list items before a tab-indented table line; streaming now matches one-shot rendering (#3836)
+
+## [0.1.186] - 2026-12-20
+
+### Fixed
+
+- Streamed Markdown no longer inserts a stray blank line before content that interrupts a code fence inside an ordered list item followed by a whitespace-only line; streaming now matches one-shot rendering (#3834)
+
+## [0.1.185] - 2026-12-20
+
+### Fixed
+
+- Streamed Markdown now treats an empty list item as starting a new block on the next line, so a following HTML block after indented code inside the item stays attached and rendering matches one-shot output (#3832)
+
+## [0.1.184] - 2026-12-20
+
+### Fixed
+
+- Streamed Markdown now re-evaluates indented code at the surviving container level after a non-blank line closes a container, so a tab-indented code line after an empty list item stays in the same block and matches one-shot rendering (#3830)
+
+## [0.1.183] - 2026-12-20
+
+### Fixed
+
+- Streamed Markdown now handles a deferred empty-list-item boundary before computing the container indent, so a dedented indented code block or metadata block after an empty list item is measured at the surviving container level and rendering matches one-shot output (#3828)
+
+## [0.1.182] - 2026-12-20
+
+### Fixed
+
+- Streamed Markdown now consumes an open list or definition container indent before scanning blockquote markers, so a tab-indented quoted line inside a list does not split a following fence out of an outer code block and rendering matches one-shot output (#3826)
+
+## [0.1.181] - 2026-12-20
+
+### Fixed
+
+- Streamed Markdown now mirrors pulldown-cmark container scanning for open blockquotes so a tab-indented quoted continuation after a quoted fence stays inside the same block, matching one-shot rendering (#3824)
+
+## [0.1.180] - 2026-12-20
+
+### Fixed
+
+- Streamed Markdown now checks table-interrupt conditions against whitespace-stripped line content, so indented code or other indented block openers after a table end the table and render the same as one-shot output (#3822)
+
+## [0.1.179] - 2026-12-20
+
+### Fixed
+
+- Streamed Markdown now recognizes metadata block openers inside list and definition containers and holds boundaries until the closing delimiter arrives, so indented metadata blocks inside lists render the same as one-shot output (#3820)
+
+## [0.1.178] - 2026-12-20
+
+### Fixed
+
+- Streamed Markdown now clears a quoted fence state when the blockquote depth drops, so a metadata block after a quoted fence renders the same as one-shot output (#3818)
+
+## [0.1.177] - 2026-12-20
+
+### Fixed
+
+- Streamed Markdown now measures tab indentation after blockquote markers from the correct column, so a quoted tab-indented fence boundary stays intact and continuation lines are not split into separate blocks (#3816)
+
+## [0.1.176] - 2026-12-20
+
+### Fixed
+
+- Streamed Markdown now keeps lazy quoted definition markers from splitting a following indented fence out of a blockquote, matching one-shot rendering (#3814)
+
+## [0.1.175] - 2026-12-20
+
+### Fixed
+
+- OpenAI-compatible API clients now refuse HTTP redirects (preventing credential/prompt replay) and handle benign null/blank error fields, null tool_calls, string/relay error envelopes, bounded error status codes, blank base-URL overrides, and HTML error bodies; docs add a Xindu gateway section (#3811)
+
+## [0.1.174] - 2026-12-20
+
+### Fixed
+
+- Streamed Markdown now keeps continuation lines inside old-style footnote containers when a nested list or definition list spans blank lines, matching one-shot rendering (#3810)
+
+## [0.1.173] - 2026-12-20
+
+### Fixed
+
+- Streamed Markdown now treats a fence opener dedented below an active list container as a top-level block start, so following blockquotes and lists render the same as one-shot output (#3808)
+
+## [0.1.172] - 2026-12-20
+
+### Fixed
+
+- grep_search now expands brace groups in glob and glob_exclude filters, such as *.{ts,tsx}, so the filters match the same files as glob_search instead of silently returning nothing (#3806)
+
+## [0.1.171] - 2026-12-19
+
+### Fixed
+
+- Streamed Markdown now defers rendering after a quoted metadata opener until a matching closing delimiter arrives (bounded by the deferred-buffer limit), so a quoted thematic break no longer leaks into output (#3804)
+
+## [0.1.170] - 2026-12-19
+
+### Fixed
+
+- Streamed Markdown now handles block starts relative to the enclosing list-container indent, so indented code fences and thematic breaks inside lists no longer split streamed output early (#3802)
+
+## [0.1.169] - 2026-12-19
+
+### Fixed
+
+- Streamed Markdown now preserves the correct indentation for indented code blocks inside list containers after a blank line (#3800)
+
+## [0.1.168] - 2026-12-19
+
+### Fixed
+
+- Streamed Markdown now keeps indented list-like continuations in paragraphs so table lines render the same as one-shot output (#3798)
+
+## [0.1.167] - 2026-12-19
+
+### Fixed
+
+- Streamed Markdown now keeps indented code blocks intact so list-like content inside them renders the same as one-shot output (#3796)
+
+## [0.1.166] - 2026-12-19
+
+### Fixed
+
+- Streamed Markdown now keeps lazy setext-like lines inside list items so comment indentation renders the same as one-shot output (#3794)
+
+## [0.1.165] - 2026-12-19
+
+### Fixed
+
+- Streamed Markdown now preserves whitespace-only lines so footnote/definition continuations render the same as one-shot output (#3792)
+
+## [0.1.164] - 2026-12-19
+
+### Fixed
+
+- Streamed Markdown now keeps metadata blocks after reference definitions so thematic breaks render the same as one-shot output (#3789)
+
+## [0.1.163] - 2026-12-19
+
+### Fixed
+
+- Streamed Markdown now keeps list indented paragraphs in container fences so closing fences render the same as one-shot output (#3787)
+
+## [0.1.162] - 2026-12-19
+
+### Fixed
+
+- Streamed Markdown now keeps metadata with an empty footnote definition before a list so list items render the same as one-shot output (#3785)
+
+## [0.1.161] - 2026-12-19
+
+### Fixed
+
+- Streamed Markdown now keeps definition-list continuations after code blocks so repeated definition items render the same as one-shot output (#3783)
+
+## [0.1.160] - 2026-12-19
+
+### Fixed
+
+- Streamed Markdown now keeps list quote lazy continuations so a blank line between a task item and blockquote renders the same as one-shot output (#3781)
+
+## [0.1.159] - 2026-12-19
+
+### Fixed
+
+- Streamed Markdown now preserves nested fence rewrites across chunks so closing fence lines render the same as one-shot output (#3779)
+
+## [0.1.158] - 2026-12-19
+
+### Fixed
+
+- Streamed Markdown now keeps nested fence pairing across container ends so a closing fence line renders the same as one-shot output (#3777)
+
+## [0.1.157] - 2026-12-19
+
+### Fixed
+
+- Streamed Markdown now keeps quote/footnote fences open so following footnote and thematic-break lines render inside the code block like one-shot output (#3775)
+
+## [0.1.156] - 2026-12-19
+
+### Fixed
+
+- Streamed Markdown now keeps footnote definition continuations out of code blocks so a following tab-indented line renders the same as one-shot output (#3773)
+
+## [0.1.155] - 2026-12-19
+
+### Fixed
+
+- Streamed Markdown now keeps ordered list numbering across a container fence before a sibling list item so a following item renders the same as one-shot output (#3770)
+
+## [0.1.154] - 2026-12-19
+
+### Fixed
+
+- Streamed Markdown now ends an empty list item across a blank line before a nested item/fence so a following fence renders the same as one-shot output (#3768)
+
+## [0.1.153] - 2026-12-19
+
+### Fixed
+
+- Streamed Markdown now ends a list before a footnote definition block so a following fence renders the same as one-shot output (#3766)
+
+## [0.1.152] - 2026-12-19
+
+### Fixed
+
+- Streamed Markdown now keeps a definition-list code fence inside its container so a following top-level line is not enclosed in the fence, matching one-shot rendering (#3764)
+
+## [0.1.151] - 2026-12-19
+
+### Fixed
+
+- Streamed Markdown now keeps an indented list item after an empty list item and whitespace-only line in the same list with continued numbering, matching one-shot rendering (#3762)
+
+## [0.1.150] - 2026-12-19
+
+### Fixed
+
+- Streamed Markdown now resolves forward reference links after blockquote and fence blocks instead of printing them literally, matching one-shot rendering (#3758)
+
+## [0.1.149] - 2026-12-19
+
+### Fixed
+
+- Streamed Markdown now keeps nested code-fence headers in HTML blocks intact and releases the stream hold when a stray unclosed fence container ends, matching one-shot rendering (#3757)
+
+## [0.1.148] - 2026-12-19
+
+### Fixed
+
+- Streamed Markdown now keeps ordered list numbering across an empty list item followed by a whitespace-only line, matching one-shot rendering (#3755)
+
+## [0.1.147] - 2026-12-19
+
+### Fixed
+
+- Streamed Markdown now closes empty list items on blank lines in stream boundaries so a fenced code block nested in a list item is not closed early, matching one-shot rendering (#3753)
+
+## [0.1.146] - 2026-12-18
+
+### Fixed
+
+- Streamed Markdown now keeps a metadata block attached to the block that follows reference definitions instead of inserting an extra blank line, matching one-shot rendering (#3751)
+
+## [0.1.145] - 2026-12-18
+
+### Fixed
+
+- Streamed Markdown now closes nested list items by content indent in stream boundaries so code fences nested in list items stay intact, matching one-shot rendering (#3747)
+
+## [0.1.144] - 2026-12-18
+
+### Fixed
+
+- Streamed Markdown now keeps a fenced code block nested inside a definition list intact instead of closing it early, matching one-shot rendering (#3745)
+
+## [0.1.143] - 2026-12-18
+
+### Fixed
+
+- Streamed Markdown now keeps a definition-list item after a tab-only line following an indented code line, matching one-shot rendering (#3742)
+
+## [0.1.142] - 2026-12-18
+
+### Fixed
+
+- Streamed Markdown now resolves a forward [ref] link after an indented paragraph line instead of printing it literally, matching one-shot rendering (#3740)
+
+## [0.1.141] - 2026-12-18
+
+### Fixed
+
+- Streamed Markdown now resolves a forward [ref] link in a paragraph when its definition follows a fenced code block, matching one-shot rendering (#3738)
+
+## [0.1.140] - 2026-12-18
+
+### Fixed
+
+- Streamed Markdown now keeps an HTML block after a reference definition intact instead of inserting extra blank lines, matching one-shot rendering (#3735)
+
+## [0.1.139] - 2026-12-18
+
+### Fixed
+
+- Streamed Markdown now keeps an HTML block like </pre> right after an empty list item intact instead of inserting an extra blank line, matching one-shot rendering (#3733)
+
+## [0.1.138] - 2026-12-18
+
+### Fixed
+
+- Streamed Markdown no longer treats a [ref]: reference definition as a definition-list term, so a following fenced code block inside a definition list stays intact, matching one-shot rendering (#3731)
+
+## [0.1.137] - 2026-12-18
+
+### Fixed
+
+- Streamed Markdown now recognizes list markers that close a preceding list container (for example 2) two after an indented 1. item) so following code fences stay intact, matching one-shot rendering (#3729)
+
+## [0.1.136] - 2026-12-18
+
+### Fixed
+
+- Streamed Markdown now closes an empty list item before a following code fence so the fence stays outside the item, matching one-shot rendering (#3727)
+
+## [0.1.135] - 2026-12-18
+
+### Fixed
+
+- Streamed Markdown now correctly resolves a [ref] link that follows a definition-list continuation instead of printing it literally, matching one-shot rendering (#3725)
+
+## [0.1.134] - 2026-12-18
+
+### Fixed
+
+- Streamed Markdown now preserves runs of blank lines between blocks after a reference definition instead of collapsing them into one, matching one-shot rendering (#3723)
+
+## [0.1.133] - 2026-12-18
+
+### Fixed
+
+- Streamed Markdown now preserves the leading blank line after a `[ref]:` reference definition when the following blank line is indented with a tab, matching one-shot rendering (#3721)
+
+## [0.1.132] - 2026-12-18
+
+### Fixed
+
+- Streamed Markdown now resolves a forward `[ref]` link correctly when an indented paragraph continuation line and a whitespace-only line precede its definition, matching one-shot rendering (#3719)
+
+## [0.1.131] - 2026-12-18
+
+### Fixed
+
+- Streamed Markdown now matches one-shot rendering when a metadata block followed a blockquote paragraph, keeping the separator newline correct instead of adding an extra blank line (#3717)
+
+## [0.1.130] - 2026-12-18
+
+### Fixed
+
+- Streamed Markdown now resolves a `[ref]` forward link correctly when a thematic break and whitespace-only line precede its definition instead of emitting the literal reference (#3715)
+
+## [0.1.129] - 2026-12-18
+
+### Fixed
+
+- Streamed Markdown now matches one-shot rendering when a code fence follows a colon paragraph (definition-list marker) that previously leaked the fence close early (#3713)
+
+## [0.1.128] - 2026-12-18
+
+### Fixed
+
+- Streamed Markdown now matches one-shot block boundaries for lazy blockquote continuation where an unquoted list marker ends the quote, and for table header cell counts with escaped pipes or empty header cells (#3711)
+
+## [0.1.127] - 2026-12-18
+
+### Fixed
+
+- Streamed Markdown keeps an ordered list item that follows a definition list at block-start semantics, so numbering matches one-shot rendering (#3709)
+
+## [0.1.126] - 2026-12-17
+
+### Fixed
+
+- Streamed Markdown no longer leaks an indented `[^1]:` footnote definition as visible text when it follows a `[ref]:` link definition (#3707)
+
+## [0.1.125] - 2026-12-17
+
+### Fixed
+
+- Streamed Markdown recognizes block starts after GFM tables, so list items that cannot interrupt a paragraph still start a new block after a table, matching one-shot rendering (#3705)
+
+## [0.1.124] - 2026-12-17
+
+### Fixed
+
+- Streamed Markdown only lets a list item interrupt an open paragraph when CommonMark allows it (non-blank item; ordered list starts at 1), matching one-shot rendering (#3703)
+
+## [0.1.123] - 2026-12-17
+
+### Fixed
+
+- Streamed Markdown only closes a fenced code block when the closing fence line has only ASCII spaces after the marker (a trailing tab keeps the fence open), matching one-shot rendering (#3701)
+
+## [0.1.122] - 2026-12-17
+
+### Fixed
+
+- Streamed Markdown treats GFM tables inside blockquotes as block content so a following indented code block stays intact, matching one-shot rendering (#3699)
+
+## [0.1.121] - 2026-12-17
+
+### Fixed
+
+- Streamed Markdown keeps an indented code block following a blockquote containing a fenced code or HTML block intact, matching one-shot rendering (#3697)
+
+## [0.1.120] - 2026-12-17
+
+### Fixed
+
+- Streamed Markdown keeps multi-line link reference definitions and their indented continuation lines in the same block as one-shot rendering (#3695)
+
+## [0.1.119] - 2026-12-17
+
+### Fixed
+
+- Streamed Markdown ends an HTML block opened inside a definition-list item when the definition-list container ends, matching one-shot rendering (#3693)
+
+## [0.1.118] - 2026-12-17
+
+### Fixed
+
+- Streamed Markdown ends a fenced code block nested in a definition-list item when the definition-list container ends, matching one-shot rendering (#3691)
+
+## [0.1.117] - 2026-12-17
+
+### Fixed
+
+- Streamed Markdown resolves forward link references whose definition spans multiple lines (URL on the next line), matching one-shot rendering (#3689)
+
+## [0.1.116] - 2026-12-17
+
+### Fixed
+
+- Streamed Markdown ends an open list container before an unindented HTML block so a following indented fenced code block stays intact, matching one-shot rendering (#3687)
+
+## [0.1.115] - 2026-12-17
+
+### Fixed
+
+- Streamed Markdown ends a fenced code block nested in a list when the list container ends, matching one-shot rendering (#3685)
+
+## [0.1.114] - 2026-12-17
+
+### Fixed
+
+- Streamed Markdown matches raw HTML end tags case-sensitively (`</script>`, `</pre>`, `</style>`, `</textarea>`) like pulldown-cmark, so streaming matches one-shot rendering (#3683)
+
+## [0.1.113] - 2026-12-17
+
+### Fixed
+
+- Streamed Markdown treats only ASCII Markdown whitespace as blank, so lines holding Unicode spaces like U+00A0/U+3000 remain prose content and match one-shot rendering (#3681)
+
+## [0.1.112] - 2026-12-17
+
+### Fixed
+
+- Streamed Markdown now resolves reference links whose definitions arrive in later chunks (bounded deferral up to the next block boundary or 2 KiB), matching one-shot rendering (#3678)
+
+## [0.1.111] - 2026-12-17
+
+### Fixed
+
+- Streamed Markdown preserves trailing horizontal whitespace at chunk boundaries until the next block, matching one-shot rendering (#3676)
+
+## [0.1.110] - 2026-12-17
+
+### Fixed
+
+- Streamed Markdown keeps an indented code block after an empty footnote definition opener intact across blank lines, matching one-shot rendering (#3674)
+
+## [0.1.109] - 2026-12-17
+
+### Fixed
+
+- Streamed Markdown display-math blocks (`$$`) no longer keep extra spacing from delimiter newlines and match one-shot rendering (#3672)
+
+## [0.1.108] - 2026-12-17
+
+### Fixed
+
+- Streamed Markdown HTML blocks opened inside a list item now close when the list container ends, so following top-level HTML blocks render whole (#3670)
+
+## [0.1.107] - 2026-12-17
+
+### Fixed
+
+- Streamed Markdown keeps YAML/plus metadata blocks (including blank lines inside them) in one piece matching one-shot rendering (#3668)
+
+## [0.1.106] - 2026-12-17
+
+### Fixed
+
+- Streamed Markdown no longer treats a blockquote lazy continuation followed by an HTML-looking line as an HTML block that splits a fenced code block (#3666)
+
+## [0.1.105] - 2026-12-17
+
+### Fixed
+
+- Streamed Markdown no longer treats a following `: def` line as a definition-list continuation after hidden blocks like HTML comments or empty blockquotes (#3664)
+
+## [0.1.104] - 2026-12-17
+
+### Fixed
+
+- Streamed Markdown container fences now stay paired in terminal output (#3662)
+
+## [0.1.103] - 2026-12-16
+
+### Fixed
+
+- Streamed Markdown definition fences now stay paired in terminal output (#3660)
+
+## [0.1.102] - 2026-12-16
+
+### Fixed
+
+- Streamed Markdown list fences now stay paired in terminal output (#3658)
+
+## [0.1.101] - 2026-12-16
+
+### Fixed
+
+- Streamed Markdown fenced code blocks now stay inside definition lists in terminal output (#3656)
+
+## [0.1.100] - 2026-12-16
+
+### Fixed
+
+- Streamed Markdown indented code blocks now stay intact after blockquotes in terminal output (#3654)
+
+## [0.1.99] - 2026-12-16
+
+### Fixed
+
+- Streamed Markdown indented code blocks now stay intact in terminal output (#3652)
+
+## [0.1.98] - 2026-12-16
+
+### Fixed
+
+- Streamed Markdown ordered lists now keep numbering across lazy continuations in terminal output (#3650)
+
+## [0.1.97] - 2026-12-16
+
+### Fixed
+
+- Streamed Markdown loose definition lists now stay attached in terminal output (#3648)
+
+## [0.1.96] - 2026-12-16
+
+### Fixed
+
+- Streamed Markdown paragraphs now keep inline HTML tags literal in terminal output (#3646)
+
+## [0.1.95] - 2026-12-16
+
+### Fixed
+
+- Streamed Markdown complete-tag HTML blocks are now kept literal in terminal output (#3644)
+
+## [0.1.94] - 2026-12-16
+
+### Fixed
+
+- Streamed Markdown definition lists now stay inside streamed Markdown lists in terminal output (#3641)
+
+## [0.1.93] - 2026-12-16
+
+### Fixed
+
+- Streamed Markdown block-tag HTML blocks are now kept literal in terminal output (#3639)
+
+## [0.1.92] - 2026-12-16
+
+### Fixed
+
+- Streamed Markdown definition lists now stay together in terminal output (#3637)
+
+## [0.1.91] - 2026-12-16
+
+### Fixed
+
+- Streamed Markdown lists now honor CommonMark wide list padding in terminal output (#3635)
+
+## [0.1.90] - 2026-12-16
+
+### Fixed
+
+- Streamed Markdown lists now honor tab indentation in terminal output (#3633)
+
+## [0.1.89] - 2026-12-16
+
+### Fixed
+
+- Streamed Markdown link reference definitions are now preserved in terminal output (#3631)
+
+## [0.1.88] - 2026-12-16
+
+### Fixed
+
+- Streamed Markdown lists now stay nested across blank lines in terminal output (#3629)
+
+## [0.1.87] - 2026-12-16
+
+### Fixed
+
+- Streamed Markdown definition lists are now separated from following blocks in terminal output (#3627)
+
+## [0.1.86] - 2026-12-16
+
+### Fixed
+
+- Streamed Markdown HTML block content is now kept literal in terminal output (#3625)
+
+## [0.1.85] - 2026-12-16
+
+### Fixed
+
+- Streamed nested Markdown fences now stay together in terminal output (#3623)
+
+## [0.1.84] - 2026-12-16
+
+### Fixed
+
+- Streamed terminal output now upgrades every enclosing Markdown fence (#3621)
+
+## [0.1.83] - 2026-12-16
+
+### Fixed
+
+- Streamed Markdown no longer emits trailing blank lines in terminal output (#3619)
+
+## [0.1.82] - 2026-12-16
+
+### Fixed
+
+- Streamed Markdown HTML comments now stay hidden across blank lines in terminal output (#3617)
+
+## [0.1.81] - 2026-12-15
+
+### Fixed
+
+- Multiline Markdown HTML comments are no longer rendered in terminal output (#3615)
+
+## [0.1.80] - 2026-12-15
+
+### Fixed
+
+- Terminal output now preserves the blank line after Markdown HTML blocks (#3613)
+
+## [0.1.79] - 2026-12-15
+
+### Fixed
+
+- Literal Markdown punctuation is now preserved in terminal output (#3611)
+
+## [0.1.78] - 2026-12-15
+
+### Fixed
+
+- Markdown HTML comments are no longer rendered in terminal output (#3609)
+
+## [0.1.77] - 2026-12-15
+
+### Fixed
+
+- Markdown image alt text is no longer rendered in terminal output (#3607)
+
+## [0.1.76] - 2026-12-15
+
+### Fixed
+
+- Terminal output now preserves the blank line after Markdown horizontal rules (#3605)
+
+## [0.1.75] - 2026-12-15
+
+### Fixed
+
+- Markdown link styles are now preserved across inline spans in terminal output (#3603)
+
+## [0.1.74] - 2026-12-15
+
+### Fixed
+
+- Streamed Markdown now keeps indented code blocks intact across chunk boundaries in terminal output (#3601)
+
+## [0.1.73] - 2026-12-14
+
+### Fixed
+
+- HTML and math in Markdown now preserve surrounding bold, italic, and strikethrough styles in terminal output (#3583)
+
+## [0.1.72] - 2026-12-14
+
+### Fixed
+
+- Markdown footnote references now preserve surrounding bold, italic, and strikethrough styles in terminal output (#3581)
+
+## [0.1.71] - 2026-12-14
+
+### Fixed
+
+- Markdown image markers now preserve surrounding bold, italic, and strikethrough styles in terminal output (#3578)
+
+## [0.1.70] - 2026-12-14
+
+### Fixed
+
+- Terminal output no longer adds extra blank lines after Markdown headings (#3576)
+- WebFetch omits script and style content from fetched HTML (#3577)
+
+## [0.1.69] - 2026-12-14
+
+### Fixed
+
+- Terminal output no longer adds extra blank lines before Markdown headings (#3574)
+
+## [0.1.68] - 2026-12-14
+
+### Fixed
+
+- Terminal output no longer adds extra blank lines after Markdown blockquotes (#3572)
+
+## [0.1.67] - 2026-12-14
+
+### Fixed
+
+- Terminal output no longer adds extra blank lines after nested Markdown lists (#3570)
+- Terminal output preserves Markdown bold and italic on inline code (#3569)
+
+## [0.1.66] - 2026-12-14
+
+### Fixed
+
+- Terminal output preserves Markdown strikethrough on inline code (#3567)
+
+## [0.1.65] - 2026-12-14
+
+### Fixed
+
+- Terminal output preserves Markdown strikethrough (#3565)
+
+## [0.1.64] - 2026-12-14
+
+### Fixed
+
+- Streamed Markdown preserves paragraph breaks across chunk boundaries (#3563)
+
+## [0.1.63] - 2026-12-14
+
+### Fixed
+
+- Markdown code fences retain syntax highlighting when metadata follows the language name (#3561)
+
+## [0.1.62] - 2026-12-14
+
+### Fixed
+
+- Markdown code frame footers start on a new line even when the last line of code has no trailing newline (#3559)
+
+## [0.1.61] - 2026-12-14
+
+### Fixed
+
+- Markdown table borders stay aligned when cells contain tabs (#3557)
+
+## [0.1.60] - 2026-12-14
+
+### Fixed
+
+- Markdown table columns stay aligned when cells span multiple lines (#3555)
+
+## [0.1.59] - 2026-12-14
+
+### Fixed
+
+- Newline entities in Markdown table links no longer duplicate blockquote markers (#3553)
+
+## [0.1.58] - 2026-12-14
+
+### Fixed
+
+- Nested Markdown blockquotes now retain their depth after newline entities (#3551)
+
+## [0.1.57] - 2026-12-13
+
+### Fixed
+
+- Markdown blockquotes now preserve quote markers across multiline inline HTML (#3548)
+
+## [0.1.56] - 2026-12-13
+
+### Fixed
+
+- Multiline Markdown links now preserve blockquote markers (#3546)
+
+## [0.1.55] - 2026-12-13
+
+### Fixed
+
+- Markdown blockquotes now preserve nested quote depth (#3544)
+
+## [0.1.54] - 2026-12-13
+
+### Fixed
+
+- Markdown blockquotes now keep their quote markers across paragraph breaks (#3542)
+
+## [0.1.53] - 2026-12-13
+
+### Fixed
+
+- Markdown blockquotes now keep their quote markers across line breaks (#3540)
+
+## [0.1.52] - 2026-12-13
+
+### Fixed
+
+- Markdown tables now respect left, center, and right alignment markers in each column (#3538)
+
+## [0.1.51] - 2026-12-13
+
+### Fixed
+
+- Tool call footers now match the displayed width of titles containing wide characters (#3536)
+
+## [0.1.50] - 2026-12-13
+
+### Fixed
+
+- Markdown tables now align by terminal column width so wide characters no longer shift cell borders (#3534)
+
+## [0.1.49] - 2026-12-13
+
+### Fixed
+
+- Warnings for repeated `--output-format` flags now stay on one line even when a value contains a newline (#3532)
+
+## [0.1.48] - 2026-12-13
+
+### Fixed
+
+- JSON usage hints no longer include text from multiline arguments (#3529)
+- Streamed Markdown now preserves partial lines across chunks (#3530)
+
+## [0.1.47] - 2026-12-13
+
+### Fixed
+
+- JSON errors now preserve the full invalid `--output-format` value, including embedded newlines (#3527)
+
+## [0.1.46] - 2026-12-13
+
+### Security
+
+- Allow rules can no longer override read-only or plan mode (#3413)
+- The CLI ignores permission grants from untrusted project settings (#3415)
+
+### Fixed
+
+- `claw -v` now prints the local version, like `claw --version` (#3522)
+- `edit_file` now reports the replacement count and file sizes in bytes before and after editing (#3523)
+- The SDK now checks the client hello against the outgoing byte limit before connecting (#3524)
+
+## [0.1.45] - 2026-12-13
+
+### Fixed
+
+- `claw-analog doctor` now excludes credentials, query strings, and fragments from the host it pings (#3515)
+- The CLI now preserves dots in branch names read from `git status`, such as `release/1.2.3` (#3516)
+- `read_file` now reports whether a byte or line limit shortened a summary in `file.truncatedBy` (#3517)
+
+## [0.1.44] - 2026-12-13
+
+### Fixed
+
+- `read_file` now reports the full source file size in `file.totalBytes`, even when returning only selected lines (#3513)
+
+## [0.1.43] - 2026-12-13
+
+### Fixed
+
+- `read_file` now preserves original line endings and trailing newlines in `:raw` output (#3511)
+
+## [0.1.42] - 2026-12-13
+
+### Fixed
+
+- `read_file` now returns and counts only the requested lines for disjoint ranges such as `:2-4,8-10` (#3509)
+
+## [0.1.41] - 2026-12-13
+
+### Fixed
+
+- `grep_search` now accepts the documented `paths` array to search multiple directories in one call (#3507)
+
+## [0.1.40] - 2026-12-12
+
+### Fixed
+
+- `glob_search` now accepts the documented `paths` array to search multiple directories in one call (#3505)
+
+## [0.1.39] - 2026-12-12
+
+### Fixed
+
+- `grep_search` now applies `head`, `tail`, or `both` truncation to the results remaining after `offset` (#3503)
+
+## [0.1.38] - 2026-12-12
+
+### Fixed
+
+- `read_file` now honors `maxSummaryBytes` on paginated reads without splitting UTF-8 characters (#3499)
+- `grep_search` now shows two lines before and after each match in content mode unless context is explicitly set (#3501)
+
+## [0.1.37] - 2026-12-12
+
+### Fixed
+
+- `read_file` now honors the documented `maxSummaryLines` cap on paginated reads (#3497)
+
+## [0.1.36] - 2026-12-12
+
+### Fixed
+
+- `edit_file` now accepts the documented `old_text` and `new_text` fields (#3495)
+
+## [0.1.35] - 2026-12-12
+
+### Fixed
+
+- `edit_file` now replaces every occurrence when the documented `all` flag is set to `true` (#3493)
+
+## [0.1.34] - 2026-12-12
+
+### Fixed
+
+- `grep_search` now skips files matching the documented `glob_exclude` patterns (#3490)
+
+## [0.1.33] - 2026-12-12
+
+### Fixed
+
+- `grep_search` now honors the documented `file_type` filter (#3488)
+
+## [0.1.32] - 2026-12-12
+
+### Fixed
+
+- `glob_search` now honors the documented `limit` parameter and reports when more files matched than were returned (#3487)
+
+## [0.1.31] - 2026-12-12
+
+### Security
+
+- `claw` now ignores `mcpServers` in project `.claw.json` and `.claw/settings.json` files. Move reviewed servers to `~/.claw/settings.json` or an untracked `.claw/settings.local.json` (#3416)
+
+### Fixed
+
+- `grep_search` now honors the documented `limit` parameter as an alias for `head_limit` (#3484)
+- `glob_search` now honors `hidden: false` to skip dotfiles and dot directories. `true` remains the default (#3485)
+
+## [0.1.30] - 2026-12-12
+
+### Fixed
+
+- `grep_search` now honors the documented `i` flag for case-insensitive searches, alongside `-i` (#3482)
+
+## [0.1.29] - 2026-12-12
+
+### Fixed
+
+- API: SSE frames now stay in order when a stream mixes LF and CRLF delimiters (#3479)
+- `read_file`: colon-prefixed selectors are now honored (#3480)
+
+## [0.1.28] - 2026-12-12
+
+### Fixed
+
+- ToolSearch: required terms now match snake_case tool names, so `+web_fetch web_search` returns only WebFetch (#3477)
+
+## [0.1.27] - 2026-12-12
+
+### Fixed
+
+- agents: TOML string values are read when written without spaces around =, with a trailing comment, as literal strings, or with escapes (#3472)
+- PDF extraction: literal strings decode \b, \f and backslash line continuations (#3473)
+- WebFetch: numeric character references such as &#039; and &#x27; in fetched HTML are decoded (#3474)
+
+## [0.1.26] - 2026-12-12
+
+### Fixed
+
+- claw-analog doctor: a bracketed IPv6 host without a port, such as http://[::1], resolves without its brackets (#3466)
+- .env: inline comments after a value are dropped, and a # inside quotes or within a word is kept (#3467)
+- MCP stdio: frame headers ended by a bare newline are accepted (#3468)
+- grep_search: glob filters that name a directory, such as src/*.rs, match paths relative to the search root (#3470, fixes #3469)
+
+## [0.1.25] - 2026-12-12
+
+### Fixed
+
+- hooks: a wildcard matcher anchors its last part to the end of the tool name, so *_read matches foo_read_read (#3461)
+- MCP: malformed percent escapes in CCR proxy URLs stay literal instead of panicking or mis-decoding (#3462)
+- PowerShell: the -Path argument is found at the right offset when the command holds characters whose lowercase form has a different length (#3464)
+
+## [0.1.24] - 2026-12-11
+
+### Fixed
+
+- WebFetch: the page title is found correctly when lowercasing changes a character's byte length (#3458)
+- stale-base check: an annotated tag as the expected base resolves to its commit (#3459)
+- git context: staged files with non-ASCII names are listed unquoted (#3460)
+
+## [0.1.23] - 2026-12-11
+
+### Fixed
+
+- WebFetch: plain http to the IPv6 loopback [::1] is no longer upgraded to https (#3453)
+- WebFetch: HTML entities are decoded once, so escaped text such as &amp;lt; stays &lt; (#3455)
+- PDF text extraction: TJ strings after an escaped open paren are no longer dropped (#3456)
+
+## [0.1.22] - 2026-12-11
+
+### Fixed
+
+- usage: cumulative token counts saturate instead of overflowing in long sessions (#3449)
+- bash validation: git global option values (git -C /repo status) are no longer taken as the subcommand, and git -c / --config-env is never treated as read-only (#3450)
+- compaction: a stray </analysis> before the analysis block no longer keeps the block in the summary (#3452)
+
+## [0.1.21] - 2026-12-11
+
+### Fixed
+
+- read_file conflicts selector: a ||||||| line after the separator is content, not a base marker (#3445)
+- grep_search: $ matches before CRLF line endings in count and multiline modes (#3446)
+- compaction: key files keep their ./ and ../ prefixes in summaries (#3447)
+
+## [0.1.20] - 2026-12-11
+
+### Changed
+
+- glob_search: * and ? no longer cross directory separators; use **/ to recurse, as in a shell or ripgrep (#3443)
+
+### Fixed
+
+- grep_search: ^ and $ anchor to each line in count and multiline modes (#3441)
+- write_file: overwriting an existing non-UTF-8 file reports kind update instead of create (#3444)
+
+## [0.1.19] - 2026-12-11
+
+### Fixed
+
+- bash validation: an empty env assignment (FOO= rm -rf x) no longer hides the real command from read-only checks (#3431)
+- bash validation: sudo option values (sudo -u root rm ...) are skipped when finding the inner command (#3432)
+- bash validation: read-only mode blocks combined and long sed in-place flags (-ni, -Ei.bak, --in-place) (#3433)
+- read selectors: selecting lines from an empty file returns nothing instead of a phantom line (#3434)
+- grep_search: overlapping context lines are printed once (#3436)
+- grep_search: multiline patterns match across lines (#3437)
+- glob_search: base directories containing glob characters such as app/[id] are matched literally (#3438)
+- glob_search: brace groups after an unclosed brace are expanded (#3439)
+- read_file conflicts selector: an unterminated conflict start no longer swallows the next block (#3440)
+
+## [0.1.18] - 2026-12-11
+
+### Fixed
+
+- json: JsonValue::parse decodes an escaped UTF-16 surrogate pair (e.g. \ud83d\ude00) as one character instead of rejecting it (#3428)
+- read selectors: a huge start+count or a range ending at usize::MAX no longer overflows (debug panic / empty release read) and reads to end of file (#3429)
+- glob_search: nested brace groups such as *.{rs,{toml,md}} expand correctly (#3430)
+
+### Changed
+
+- Documentation: document bf16.ai (#3424), Lunomi (#3425) and Atlara (#3427) OpenAI-compatible setup
+
+## [0.1.17] - 2026-12-08
+
+### Fixed
+
+- bash: a command is now killed when its timeout fires instead of running on (#3421)
+- edit_file: rejects an empty old_string with InvalidInput instead of inserting new_string between every character or prepending it (#3422)
+
+## [0.1.16] - 2026-11-27
+
+### Fixed
+
+- Hooks no longer fail with BrokenPipe when a hook exits without reading a stdin payload larger than the pipe buffer (#3410)
+
+## [0.1.15] - 2026-11-27
+
+### Added
+
+- Outbound extra-headers hook for AnthropicClient, OpenAiCompatClient, and ProviderClient to add custom headers to model requests (#3407)
+
+### Changed
+
+- Documentation: document WorldRouter OpenAI-compatible gateway setup (d53a0882)
+- Documentation: document onomeo OpenAI-compatible gateway setup (#3399)
+- Documentation: document Straitly OpenAI-compatible gateway setup (#3400)
+- Documentation: document TeamoRouter OpenAI-compatible gateway setup (#3402)
+- Documentation: document TrustedRouter OpenAI-compatible gateway setup (#3403)
+- Documentation: rename UberLLM to MartLLM in gateway setup documentation (#3405)
+
+### Internal/Tests
+
+- Windows ARM64 bash test timeout hardening (#3406)
+
+## [0.1.14] - 2026-11-23
+
+### Fixed
+
+- Respect configured output token limits in message requests (#3385)
+- Match CRLF line endings in edit_file tool (#3387)
+- Prune heavy directories in grep_search to improve query performance (#3388)
+
+### Added
+
+- Gemini and OpenAI pro and long-context pricing tiers for token usage calculations (#3389)
+- Expose selector in read_file schema to enable iteration over file sections (#3395)
+- Windows ARM64 CI build and test support (#3393)
+
+### Changed
+
+- Documentation: list deja-vu in ecosystem section (#3390)
+- Documentation: document HopBase OpenAI-compatible gateway setup (#3384)
+- Documentation: document Standard Compute OpenAI-compatible gateway setup (#3383)
+- Documentation: document UberLLM OpenAI-compatible gateway setup (#3391)
+
+## [0.1.13] - 2026-11-09
+
+### Fixed
+
+- Anthropic and OpenAI-compatible providers now retry HTTP 529 (overloaded) responses and transient gateway HTTP 400 responses (empty or unparseable body, connection reset, broken pipe, empty reply) with the existing bounded backoff, instead of failing the request immediately (#3381)
+
+## [0.1.12] - 2026-11-08
+
+### Fixed
+
+- Git Bash discovery works when only Git's `cmd` directory is on `PATH` (#3378)
+- REPL and PowerShell executables resolve from `PATH`, honoring Windows `PATHEXT` (#3378)
+- Quoted hook and plugin script paths containing spaces are preserved through `cmd /D /S /C` (#3378)
+- Windows verbatim and native paths are handled correctly in glob matching and workspace-containment checks (#3378)
+- OAuth PKCE and state use OS-backed randomness instead of `/dev/urandom` (#3378)
+
+### Changed
+
+- Windows hooks now run with `cmd /D`, which disables AutoRun (#3378)
+- CI runs the full Rust workspace test suite on Windows (#3378)
+
+## [0.1.11] - 2026-11-04
+
+### Fixed
+
+- NotebookEdit no longer reuses an existing cell id for a newly inserted cell after a cell has been deleted, so later edits by id target the intended cell (#3371)
+
+## [0.1.10] - 2026-11-02
+
+### Fixed
+
+- RemoteTrigger no longer panics when a webhook response over 8 KiB has a multibyte character across the truncation point; it is now cut on a character boundary (#3369)
+
+## [0.1.9] - 2026-10-29
+
+### Fixed
+
+- Trident compaction no longer leaves orphaned tool_result blocks after superseding a file tool use, which made providers reject auto-compact retries with HTTP 400 (#3367)
+
+## [0.1.8] - 2026-10-23
+
+### Fixed
+
+- Web search error handling: explicit 'Web search unavailable (HTTP N)' error on non-2xx responses instead of junk results (#3365)
+- Web search result filtering: drop links back to search engine host (#3365)
+
+## [0.1.7] - 2026-10-19
+
+### Added
+
+- Parallel tool-result pairing with concurrent execution support
+- Explicit session model naming in system prompt for clarity
+- Custom OpenAI provider namespace support (separate environment variables)
+
+### Fixed
+
+- Stop duplicating thinking blocks in streamed responses (#3355)
+- Non-UTF-8 environment variable handling to skip instead of panic (#3356)
+- Parallel tool-result ordering by call index to fix provider 400 errors (#3360, #3361)
+- Windows build cfg-gating for non-Windows hook Path import (#3302)
+
+### Changed
+
+- Updated Anthropic and DeepSeek model pricing (#3357)
+- Updated OpenAI, X.AI, and DashScope model pricing (#3358)
+- Enhanced credential hint for non-Anthropic ANTHROPIC_BASE_URL usage
+- Terminal-scope path length limit enforcement
+
+### Known Limitations
+
+- ACP / Zed integration is not yet implemented (status stub available via `claw acp`)
+- Python porting workspace is for reference only, not used in production
+
+## [0.1.6] - 2026-10-13
+
+### Added
+
+- SDK session lifecycle management with session reconciliation and recovery
+
+### Fixed
+
+- Session lifecycle outcome serialization and preservation in recovery workflows
+
+## [0.1.5] - 2026-10-13
+
+### Added
+
+- CLI turn interruption: press Esc to interrupt running turns and cancel in-flight model requests
+- Custom OpenAI provider namespace with separate environment variables for multi-tenant scenarios
+- `/tools` and `/info` slash commands for command discovery and runtime information
+- Team enhancements: subagentModel accessor chain and parallel tool execution support
+- Configuration options for concurrent tool calls and parallel subagent execution (`maxParallelToolCalls`, `maxConcurrentAgents`)
+- Per-team subagent concurrency control via AgentGate
+- SDK operation registry with schema validation for extensible operation handling
+- Bundled skills registry and skill chaining support for skill composition
+- Per-session settings override with schema validation
+- WebSocket client transport completion for SDK wire protocol support
+
+### Fixed
+
+- Turn interruption signal handling for graceful cancellation of in-flight requests
+- Markdown streaming block spacing in CLI output
+- Spinner restoration for proper is_terminal() check in run_turn
+- Model token limit catch-all to return None for unknown models instead of panicking
+- Parallel tool result ordering by call index with fan-out capping
+- Workspace unsafe_code=forbid restoration across all crates
+- TaskClaim TOCTOU (time-of-check-time-of-use) vulnerability
+- TUI dependency removal and claw-rag-service compilation on non-Linux platforms
+- Clippy lint violations in trident, compact, and claw-rag-service crates
+- PermissionMode comparison to use explicit .covers() method instead of direct operators
+- OPENAI_BASE_URL environment isolation in provider hint tests
+
+### Changed
+
+- Enhanced permission mode checking for consistency and clarity
+- Improved team and concurrent agent configuration schema
+- Refactored slash command processing for /tools and /info implementations
+
+### Known Limitations
+
+- ACP / Zed integration is not yet implemented (status stub available via `claw acp`)
+- Python porting workspace is for reference only, not used in production
+
+## [0.1.4] - 2026-10-13
+
+### Added
+
+- GJC-compatible line range selectors for read_file tool (`:50-200`, `:50+150` syntax)
+- GJC-compatible `:conflicts` selector for git merge conflict detection
+- SDK wire transport with WebSocket support
+- Nix flake development environment
+- Persistent provider configuration loading
+- Pagination support for large read_file results
+- Comprehensive GJC compatibility documentation and analysis
+
+### Fixed
+
+- Windows path containment checks for security boundary enforcement
+- Git bash detection on Windows with proper probe caching
+- Unresolvable path denial to prevent escape attempts
+- Auto-compaction context window measurement
+- Tool result preservation on failed turns
+- Model stall recovery without tool calls
+- Streaming markdown formatting with preserved block separators
+- Local model validation bypass generalization beyond Ollama
+- Release artifact checksums on macOS and Linux
+- Duplicate assistant text rendering
+- Workspace slash command wire-up
+
+### Changed
+
+- Enhanced path scope validation for multiple Windows path spellings
+- Improved error handling and configuration defaults
+- Upgraded GitHub Actions to immutable commit SHAs for CI security
+
+### Known Limitations
+
+- ACP / Zed integration is not yet implemented (status stub available via `claw acp`)
+- Python porting workspace is for reference only, not used in production
+
+## [0.1.3] - 2026-10-13
+
+This is the first public binary release of Claw Code.
+
+### Added
+
+- Initial binary release for Linux x64, macOS arm64, and Windows x64
+- Full CLI implementation with session persistence and MCP support
+- Multi-provider support: Anthropic Claude, OpenAI, X.AI Grok, and OpenAI-compatible providers (Ollama, llama.cpp, vLLM)
+- 55 built-in tools: Bash, file I/O, editing, search, web access, agent delegation, and more
+- 120+ slash commands for configuration, help, and system operations
+- Permission system with support for workspace-write, read-only, and prompt-mode enforcement
+- Plugin system with manifest-driven plugin installation and management
+- Comprehensive session management with configuration loading and persistence
+- Dogfood build with build-time git provenance tracking
+
+### Fixed
+
+- Fixed duplicate assistant text in message rendering
+- Fixed Windows workspace path compatibility (support for multiple Windows path spellings)
+- Fixed session_id path traversal vulnerability in session store
+- Fixed untrusted project hooks in read-only mode
+- Fixed permission privilege ladder to use explicit rank ordering
+- Fixed Windows extended-path boundary handling
+- Fixed output ownership reporting on auto-compact retry paths
+
+### Changed
+
+- Reorganized permission system for improved clarity and consistency
+- Enhanced configuration system to support persistent provider configuration
+- Improved error handling and reporting throughout the runtime
+
+### Known Limitations
+
+- ACP / Zed integration is not yet implemented (status stub available via `claw acp`)
+- Python porting workspace is for reference only, not used in production
+
+## Pre-release
+
+This project has been in development as an agent-managed exhibit. Previous work is tracked in git history.
