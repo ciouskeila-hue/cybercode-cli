@@ -15,6 +15,7 @@
     clippy::unused_self
 )]
 mod init;
+mod l0veyou;
 mod input;
 mod interrupt;
 mod render;
@@ -1130,6 +1131,11 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
         CliAction::State { output_format } => run_worker_state(output_format)?,
         CliAction::Init { output_format } => run_init(output_format)?,
         CliAction::Setup { output_format: _ } => run_setup()?,
+        CliAction::Login { args } => l0veyou::run_login(&args)?,
+        CliAction::Logout => {
+            runtime::clear_user_provider_settings()?;
+            println!("已退出登录，l0veyou 接口配置已清除");
+        }
         // #146: dispatch pure-local introspection. Text mode uses existing
         // render_config_report/render_diff_report; JSON mode uses the
         // corresponding _json helpers already exposed for resume sessions.
@@ -1282,6 +1288,10 @@ enum CliAction {
     Setup {
         output_format: CliOutputFormat,
     },
+    Login {
+        args: Vec<String>,
+    },
+    Logout,
     // #146: `claw config` and `claw diff` are pure-local read-only
     // introspection commands; wire them as standalone CLI subcommands.
     Config {
@@ -2180,7 +2190,10 @@ fn parse_args(args: &[String]) -> Result<CliAction, String> {
         }
         "system-prompt" => parse_system_prompt_args(&rest[1..], model, output_format),
         "acp" => parse_acp_args(&rest[1..], output_format),
-        "login" | "logout" => Err(removed_auth_surface_error(rest[0].as_str())),
+        "login" => Ok(CliAction::Login {
+            args: rest[1..].to_vec(),
+        }),
+        "logout" => Ok(CliAction::Logout),
         "init" => {
             // #771: extra positional args to `init` were silently ignored — now rejected
             if rest.len() > 1 {
@@ -2567,12 +2580,6 @@ fn compact_interactive_only_error() -> String {
         .to_string()
 }
 
-fn removed_auth_surface_error(command_name: &str) -> String {
-    // #765: two-line format so split_error_hint() extracts hint into JSON envelope
-    format!(
-        "`claw {command_name}` has been removed.\nSet ANTHROPIC_API_KEY or ANTHROPIC_AUTH_TOKEN instead."
-    )
-}
 
 fn unexpected_diff_args_error(extra: &[String]) -> String {
     format!(
@@ -10808,6 +10815,14 @@ fn print_models(
             } else {
                 println!("  Config model     <unset>");
             }
+            if let Some(live) = l0veyou::live_models() {
+                println!("  l0veyou 前端模型（实时）");
+                for id in &live {
+                    println!("    {id}");
+                }
+            } else {
+                println!("  l0veyou          未登录，运行 cybercode login 接入最新前端模型");
+            }
             println!("  Usage            claw --model <provider/model> prompt <text>");
         }
         CliOutputFormat::Json => {
@@ -16172,10 +16187,22 @@ mod tests {
 
     #[test]
     fn removed_login_and_logout_subcommands_error_helpfully() {
-        let login = parse_args(&["login".to_string()]).expect_err("login should be removed");
-        assert!(login.contains("ANTHROPIC_API_KEY"));
-        let logout = parse_args(&["logout".to_string()]).expect_err("logout should be removed");
-        assert!(logout.contains("ANTHROPIC_AUTH_TOKEN"));
+        // CyberCode: login/logout are real l0veyou auth commands again.
+        assert_eq!(
+            parse_args(&["login".to_string()]).expect("login should parse"),
+            CliAction::Login { args: Vec::new() }
+        );
+        assert_eq!(
+            parse_args(&["login".to_string(), "linuxdo".to_string()])
+                .expect("login linuxdo should parse"),
+            CliAction::Login {
+                args: vec!["linuxdo".to_string()]
+            }
+        );
+        assert_eq!(
+            parse_args(&["logout".to_string()]).expect("logout should parse"),
+            CliAction::Logout
+        );
         assert_eq!(
             parse_args(&["doctor".to_string()]).expect("doctor should parse"),
             CliAction::Doctor {

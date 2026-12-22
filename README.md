@@ -53,6 +53,23 @@ cargo build --release --workspace
 
 ## Configure
 
+### l0veyou login (recommended)
+
+```bash
+cybercode login            # GitHub OAuth login to l0veyou
+cybercode login linuxdo    # linux.do OAuth login
+cybercode login --key      # paste an existing l0veyou API key
+cybercode models           # live frontend model list
+cybercode logout
+```
+
+Login saves l0veyou (`https://l0veyou.com/v1`) as the default
+provider, reuses or creates a `cybercode-cli` API key, and picks the
+newest frontend chat model as default. Switch any time with
+`--model <id>` from `cybercode models`.
+
+### Other providers
+
 Pick one provider setup:
 
 ```bash

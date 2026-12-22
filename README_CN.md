@@ -54,6 +54,22 @@ cargo build --release --workspace
 
 ## 配置模型
 
+### l0veyou 登录（推荐）
+
+```bash
+cybercode login            # GitHub 授权登录 l0veyou
+cybercode login linuxdo    # linux.do 授权登录
+cybercode login --key      # 粘贴已有的 l0veyou API key
+cybercode models           # 实时前端模型列表
+cybercode logout           # 退出登录
+```
+
+登录后自动把 l0veyou（`https://l0veyou.com/v1`）设为默认接口，
+复用或新建 `cybercode-cli` API key，并选最新前端聊天模型为默认。
+随时用 `--model <id>` 换模型，id 从 `cybercode models` 里选。
+
+### 其他接口
+
 任选一种：
 
 ```bash
