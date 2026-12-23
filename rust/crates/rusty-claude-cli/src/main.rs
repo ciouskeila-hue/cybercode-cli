@@ -1134,8 +1134,11 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
         CliAction::Login { args } => l0veyou::run_login(&args)?,
         CliAction::Logout => {
             runtime::clear_user_provider_settings()?;
+            l0veyou::clear_session();
             println!("已退出登录，l0veyou 接口配置已清除");
         }
+        CliAction::Image { args } => l0veyou::run_image(&args)?,
+        CliAction::Announcements => l0veyou::print_announcements()?,
         // #146: dispatch pure-local introspection. Text mode uses existing
         // render_config_report/render_diff_report; JSON mode uses the
         // corresponding _json helpers already exposed for resume sessions.
@@ -1292,6 +1295,10 @@ enum CliAction {
         args: Vec<String>,
     },
     Logout,
+    Image {
+        args: Vec<String>,
+    },
+    Announcements,
     // #146: `claw config` and `claw diff` are pure-local read-only
     // introspection commands; wire them as standalone CLI subcommands.
     Config {
@@ -2194,6 +2201,10 @@ fn parse_args(args: &[String]) -> Result<CliAction, String> {
             args: rest[1..].to_vec(),
         }),
         "logout" => Ok(CliAction::Logout),
+        "image" => Ok(CliAction::Image {
+            args: rest[1..].to_vec(),
+        }),
+        "announcements" | "announcement" | "notice" => Ok(CliAction::Announcements),
         "init" => {
             // #771: extra positional args to `init` were silently ignored — now rejected
             if rest.len() > 1 {
@@ -14912,7 +14923,7 @@ fn is_tool_result_only(message: &InputMessage) -> bool {
 
 #[allow(clippy::too_many_lines)]
 fn print_help_to(out: &mut impl Write) -> io::Result<()> {
-    writeln!(out, "claw v{VERSION}")?;
+    writeln!(out, "cybercode v{VERSION}（claw 别名）— l0veyou 登录后最新前端模型 + 免费生图")?;
     writeln!(out)?;
     writeln!(out, "Usage:")?;
     writeln!(
@@ -14956,6 +14967,14 @@ fn print_help_to(out: &mut impl Write) -> io::Result<()> {
     )?;
     writeln!(out, "  claw sandbox")?;
     writeln!(out, "      Show the current sandbox isolation snapshot")?;
+    writeln!(out, "  cybercode login [github|linuxdo|--key]")?;
+    writeln!(out, "      登录 l0veyou（GitHub/linux.do 授权），自动接最新前端模型")?;
+    writeln!(out, "  cybercode models")?;
+    writeln!(out, "      实时前端模型列表")?;
+    writeln!(out, "  cybercode image <提示词> [--model M] [--ratio 16:9] [--ref 图] [-o out.png]")?;
+    writeln!(out, "      网页 session 免费生图（需先 login）")?;
+    writeln!(out, "  cybercode announcements")?;
+    writeln!(out, "      同步 l0veyou 公告")?;
     writeln!(out, "  claw doctor")?;
     writeln!(
         out,
