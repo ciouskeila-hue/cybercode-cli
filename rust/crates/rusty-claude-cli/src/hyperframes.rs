@@ -3,18 +3,18 @@
 //! so every surface (CLI, GUI, other agents) sees them.
 
 pub const BUILTIN_SKILLS: &[(&str, &str)] = &[
-    ("hyperframes", include_str!("../../../commands/bundled/hyperframes/SKILL.md")),
-    ("hyperframes-core", include_str!("../../../commands/bundled/hyperframes-core/SKILL.md")),
-    ("hyperframes-animation", include_str!("../../../commands/bundled/hyperframes-animation/SKILL.md")),
-    ("hyperframes-cli", include_str!("../../../commands/bundled/hyperframes-cli/SKILL.md")),
-    ("hyperframes-creative", include_str!("../../../commands/bundled/hyperframes-creative/SKILL.md")),
-    ("hyperframes-media", include_str!("../../../commands/bundled/hyperframes-media/SKILL.md")),
-    ("hyperframes-registry", include_str!("../../../commands/bundled/hyperframes-registry/SKILL.md")),
-    ("faceless-explainer", include_str!("../../../commands/bundled/faceless-explainer/SKILL.md")),
-    ("general-video", include_str!("../../../commands/bundled/general-video/SKILL.md")),
-    ("motion-graphics", include_str!("../../../commands/bundled/motion-graphics/SKILL.md")),
-    ("product-launch-video", include_str!("../../../commands/bundled/product-launch-video/SKILL.md")),
-    ("website-to-video", include_str!("../../../commands/bundled/website-to-video/SKILL.md")),
+    ("hyperframes", include_str!("../../commands/bundled/hyperframes/SKILL.md")),
+    ("hyperframes-core", include_str!("../../commands/bundled/hyperframes-core/SKILL.md")),
+    ("hyperframes-animation", include_str!("../../commands/bundled/hyperframes-animation/SKILL.md")),
+    ("hyperframes-cli", include_str!("../../commands/bundled/hyperframes-cli/SKILL.md")),
+    ("hyperframes-creative", include_str!("../../commands/bundled/hyperframes-creative/SKILL.md")),
+    ("hyperframes-media", include_str!("../../commands/bundled/hyperframes-media/SKILL.md")),
+    ("hyperframes-registry", include_str!("../../commands/bundled/hyperframes-registry/SKILL.md")),
+    ("faceless-explainer", include_str!("../../commands/bundled/faceless-explainer/SKILL.md")),
+    ("general-video", include_str!("../../commands/bundled/general-video/SKILL.md")),
+    ("motion-graphics", include_str!("../../commands/bundled/motion-graphics/SKILL.md")),
+    ("product-launch-video", include_str!("../../commands/bundled/product-launch-video/SKILL.md")),
+    ("website-to-video", include_str!("../../commands/bundled/website-to-video/SKILL.md")),
 ];
 
 /// Install any missing built-in skill; never overwrite user edits.
