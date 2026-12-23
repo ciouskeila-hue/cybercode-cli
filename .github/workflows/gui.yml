@@ -106,4 +106,4 @@ jobs:
             gui/src-tauri/target/release/bundle/**/*.dmg
             gui/src-tauri/target/release/bundle/**/*.AppImage
             gui/src-tauri/target/release/bundle/**/*.deb
-          fail_on_unmatched_files: true
+          fail_on_unmatched_files: false

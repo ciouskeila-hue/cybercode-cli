@@ -1,6 +1,6 @@
 [package]
 name = "cybercode-gui"
-version = "0.2.1"
+version = "0.2.2"
 description = "CyberCode desktop GUI — l0veyou login, live models, chat, free image generation"
 edition = "2021"
 
