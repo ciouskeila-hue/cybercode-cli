@@ -101,6 +101,22 @@ cybercode doctor --output-format json
 Full guide: [USAGE.md](USAGE.md) · Rust workspace: [rust/README.md](rust/README.md) ·
 Local providers: [docs/local-openai-compatible-providers.md](docs/local-openai-compatible-providers.md)
 
+## Desktop GUI
+
+Prefer a window over a terminal? Download the GUI installer for your
+platform from the [Releases](https://github.com/ciouskeila-hue/cybercode-cli/releases)
+page (Windows `.msi`/`.exe`, macOS `.dmg`, Linux `.AppImage`/`.deb`).
+
+- GitHub / linux.do login to l0veyou (or paste an API key for chat only)
+- Live frontend model list, chat with history
+- Free image generation through your l0veyou web session
+  (GPT Image 2.6/2.5, aspect ratio, reference image)
+- l0veyou announcements synced in-app
+- Built-in HyperFrames skills (12): browse, one-click install to
+  `~/.claw/skills`, inject as system prompt while chatting
+
+Source lives in `gui/` (Tauri v2, single-file frontend, no build step).
+
 ## Repository layout
 
 | Path | What |

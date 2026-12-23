@@ -120,18 +120,26 @@ fn extract_models(body: &Value) -> Vec<String> {
     let Some(list) = list else { return Vec::new() };
     list.iter()
         .filter_map(|m| {
-            m.as_str().map(str::to_string).or_else(|| {
-                m.get("id").and_then(Value::as_str).map(str::to_string)
-            })
+            m.as_str()
+                .map(str::to_string)
+                .or_else(|| m.get("id").and_then(Value::as_str).map(str::to_string))
         })
         .collect()
 }
 
 fn is_chat_model(id: &str) -> bool {
     let lower = id.to_ascii_lowercase();
-    !["image", "seedance", "whisper", "video", "h3", "ltx", "embedding"]
-        .iter()
-        .any(|bad| lower.contains(bad))
+    ![
+        "image",
+        "seedance",
+        "whisper",
+        "video",
+        "h3",
+        "ltx",
+        "embedding",
+    ]
+    .iter()
+    .any(|bad| lower.contains(bad))
 }
 
 fn pick_default_model(models: &[String]) -> String {
@@ -354,16 +362,22 @@ async fn chat(
     app: AppHandle,
     model: String,
     messages: Vec<Value>,
+    system: Option<String>,
 ) -> Result<String, String> {
     let saved = load_saved(&app);
     if saved.api_key.is_empty() {
         return Err("未登录，先登录 l0veyou".to_string());
     }
     let client = http_client(180)?;
+    let mut all_messages: Vec<Value> = Vec::new();
+    if let Some(system) = system.filter(|s| !s.trim().is_empty()) {
+        all_messages.push(json!({"role": "system", "content": system}));
+    }
+    all_messages.extend(messages);
     let resp = client
         .post(format!("{API_BASE}/chat/completions"))
         .header("Authorization", format!("Bearer {}", saved.api_key))
-        .json(&json!({"model": model, "messages": messages, "stream": false}))
+        .json(&json!({"model": model, "messages": all_messages, "stream": false}))
         .send()
         .await
         .map_err(|e| format!("聊天请求失败: {e}"))?;
@@ -490,7 +504,149 @@ async fn announcements(app: AppHandle) -> Result<Vec<Announcement>, String> {
         .collect())
 }
 
+// --- Bundled HyperFrames skills (same files the CLI embeds) ---
+const SKILLS: &[(&str, &str)] = &[
+    (
+        "hyperframes",
+        include_str!("../../../rust/crates/commands/bundled/hyperframes/SKILL.md"),
+    ),
+    (
+        "hyperframes-core",
+        include_str!("../../../rust/crates/commands/bundled/hyperframes-core/SKILL.md"),
+    ),
+    (
+        "hyperframes-animation",
+        include_str!("../../../rust/crates/commands/bundled/hyperframes-animation/SKILL.md"),
+    ),
+    (
+        "hyperframes-cli",
+        include_str!("../../../rust/crates/commands/bundled/hyperframes-cli/SKILL.md"),
+    ),
+    (
+        "hyperframes-creative",
+        include_str!("../../../rust/crates/commands/bundled/hyperframes-creative/SKILL.md"),
+    ),
+    (
+        "hyperframes-media",
+        include_str!("../../../rust/crates/commands/bundled/hyperframes-media/SKILL.md"),
+    ),
+    (
+        "hyperframes-registry",
+        include_str!("../../../rust/crates/commands/bundled/hyperframes-registry/SKILL.md"),
+    ),
+    (
+        "faceless-explainer",
+        include_str!("../../../rust/crates/commands/bundled/faceless-explainer/SKILL.md"),
+    ),
+    (
+        "general-video",
+        include_str!("../../../rust/crates/commands/bundled/general-video/SKILL.md"),
+    ),
+    (
+        "motion-graphics",
+        include_str!("../../../rust/crates/commands/bundled/motion-graphics/SKILL.md"),
+    ),
+    (
+        "product-launch-video",
+        include_str!("../../../rust/crates/commands/bundled/product-launch-video/SKILL.md"),
+    ),
+    (
+        "website-to-video",
+        include_str!("../../../rust/crates/commands/bundled/website-to-video/SKILL.md"),
+    ),
+];
+
+#[derive(Debug, Serialize)]
+struct SkillInfo {
+    name: String,
+    description: String,
+}
+
+fn skill_description(content: &str) -> String {
+    // Frontmatter: description: > followed by indented lines, or inline.
+    let mut desc = String::new();
+    let mut in_desc = false;
+    for line in content.lines().take(30) {
+        if let Some(rest) = line.strip_prefix("description:") {
+            let rest = rest.trim();
+            if rest == ">" || rest == "|" || rest.is_empty() {
+                in_desc = true;
+                continue;
+            }
+            return rest.trim_matches('"').to_string();
+        }
+        if in_desc {
+            if line.starts_with(' ') || line.starts_with('\t') {
+                if !desc.is_empty() {
+                    desc.push(' ');
+                }
+                desc.push_str(line.trim());
+            } else {
+                break;
+            }
+        }
+    }
+    if desc.chars().count() > 220 {
+        desc = desc.chars().take(220).collect::<String>() + "…";
+    }
+    desc
+}
+
+#[tauri::command]
+fn skills_list() -> Vec<SkillInfo> {
+    SKILLS
+        .iter()
+        .map(|(name, content)| SkillInfo {
+            name: name.to_string(),
+            description: skill_description(content),
+        })
+        .collect()
+}
+
+#[tauri::command]
+fn skill_content(name: String) -> Result<String, String> {
+    SKILLS
+        .iter()
+        .find(|(n, _)| *n == name)
+        .map(|(_, c)| c.to_string())
+        .ok_or_else(|| format!("未知 skill: {name}"))
+}
+
+/// Install all bundled skills to ~/.claw/skills and ~/.claude/skills,
+/// same locations the CLI auto-installs to. Returns installed paths.
+#[tauri::command]
+fn skills_install() -> Result<Vec<String>, String> {
+    let home = std::env::var("HOME")
+        .or_else(|_| std::env::var("USERPROFILE"))
+        .map_err(|_| "找不到用户主目录".to_string())?;
+    let mut installed = Vec::new();
+    for root in [".claw/skills", ".claude/skills"] {
+        for (name, content) in SKILLS {
+            let dir = std::path::Path::new(&home).join(root).join(name);
+            std::fs::create_dir_all(&dir)
+                .map_err(|e| format!("创建 {} 失败: {e}", dir.display()))?;
+            let file = dir.join("SKILL.md");
+            std::fs::write(&file, content)
+                .map_err(|e| format!("写入 {} 失败: {e}", file.display()))?;
+            installed.push(file.display().to_string());
+        }
+    }
+    Ok(installed)
+}
+
 pub fn run() {
+    // Headless smoke checks (CI): print and exit before opening a window.
+    let args: Vec<String> = std::env::args().collect();
+    if args.iter().any(|a| a == "--version" || a == "-V") {
+        println!("cybercode-gui {}", env!("CARGO_PKG_VERSION"));
+        return;
+    }
+    if args.iter().any(|a| a == "--help" || a == "-h") {
+        println!("CyberCode GUI x l0veyou");
+        println!("Usage: cybercode-gui [--version] [--help]");
+        println!("Login with GitHub/linux.do, chat with live l0veyou models, free image generation, announcements, HyperFrames skills.");
+        return;
+    }
     tauri::Builder::default()
         .invoke_handler(tauri::generate_handler![
             saved_state,
@@ -501,7 +657,10 @@ pub fn run() {
             set_default_model,
             chat,
             image_generate,
-            announcements
+            announcements,
+            skills_list,
+            skill_content,
+            skills_install
         ])
         .run(tauri::generate_context!())
         .expect("error while running CyberCode GUI");

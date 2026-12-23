@@ -101,6 +101,20 @@ cybercode doctor --output-format json
 完整指南：[USAGE.md](USAGE.md) · Rust 工作区：[rust/README.md](rust/README.md) ·
 本地模型：[docs/local-openai-compatible-providers.md](docs/local-openai-compatible-providers.md)
 
+## 桌面 GUI
+
+不想用终端就下 GUI 安装包：[Releases](https://github.com/ciouskeila-hue/cybercode-cli/releases)
+里 Windows `.msi`/`.exe`、macOS `.dmg`、Linux `.AppImage`/`.deb`。
+
+- GitHub / linux.do 登录 l0veyou（或粘贴 API key，仅聊天）
+- 实时前端模型列表，带历史聊天
+- 网页 session 免费生图（GPT Image 2.6/2.5、比例、参考图）
+- l0veyou 公告同步
+- 内置 HyperFrames skills 12 个：查看、一键安装到
+  `~/.claw/skills`、聊天时注入 system prompt
+
+源码在 `gui/`（Tauri v2，单文件前端，无构建步骤）。
+
 ## 仓库结构
 
 | 路径 | 说明 |

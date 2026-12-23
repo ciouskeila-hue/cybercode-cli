@@ -1,0 +1,109 @@
+name: GUI desktop app
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gui-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: gui-${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: windows-x64
+            os: windows-latest
+          - name: macos-arm64
+            os: macos-15
+          - name: linux-x64
+            os: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Linux Tauri dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libwebkit2gtk-4.1-dev \
+            libjavascriptcoregtk-4.1-dev \
+            libsoup-3.0-dev \
+            libgtk-3-dev \
+            libappindicator3-dev \
+            librsvg2-dev \
+            patchelf
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: gui/src-tauri -> target
+
+      # Build only (no tagName/releaseId): assets are appended to the
+      # same tag Release by softprops below, exactly like release.yml,
+      # so the two workflows never fight over creating the Release.
+      - name: Build GUI bundles
+        uses: tauri-apps/tauri-action@v0
+        with:
+          projectPath: gui
+          args: --verbose
+
+      - name: Windows smoke test (version + launch)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $exe = "gui/src-tauri/target/release/cybercode-gui.exe"
+          if (-not (Test-Path $exe)) { throw "GUI exe not found: $exe" }
+          $ver = & $exe --version
+          Write-Host "version output: $ver"
+          if ($ver -notmatch "cybercode-gui") { throw "unexpected --version output" }
+          $help = & $exe --help
+          Write-Host "help output: $help"
+          # Launch the real GUI briefly; it must stay alive (window open),
+          # not crash on startup. Runner has a desktop session.
+          $p = Start-Process -FilePath $exe -PassThru
+          Start-Sleep -Seconds 8
+          if ($p.HasExited) { throw "GUI exited immediately with code $($p.ExitCode)" }
+          Write-Host "GUI launched and stayed alive (pid $($p.Id))"
+          Stop-Process -Id $p.Id -Force
+          $bundles = Get-ChildItem -Recurse gui/src-tauri/target/release/bundle -Include *.msi,*.exe
+          if (-not $bundles) { throw "no Windows installer bundle produced" }
+          $bundles | ForEach-Object { Write-Host "bundle: $($_.FullName)" }
+
+      - name: Upload workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: cybercode-gui-${{ matrix.name }}
+          path: |
+            gui/src-tauri/target/release/bundle/**/*.msi
+            gui/src-tauri/target/release/bundle/**/*.exe
+            gui/src-tauri/target/release/bundle/**/*.dmg
+            gui/src-tauri/target/release/bundle/**/*.AppImage
+            gui/src-tauri/target/release/bundle/**/*.deb
+          if-no-files-found: error
+
+      - name: Append bundles to tag Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            gui/src-tauri/target/release/bundle/**/*.msi
+            gui/src-tauri/target/release/bundle/**/*.exe
+            gui/src-tauri/target/release/bundle/**/*.dmg
+            gui/src-tauri/target/release/bundle/**/*.AppImage
+            gui/src-tauri/target/release/bundle/**/*.deb
+          fail_on_unmatched_files: true
