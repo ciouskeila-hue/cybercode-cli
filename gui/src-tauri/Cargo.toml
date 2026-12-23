@@ -1,0 +1,28 @@
+[package]
+name = "cybercode-gui"
+version = "0.2.0"
+description = "CyberCode desktop GUI — l0veyou login, live models, chat, free image generation"
+edition = "2021"
+
+# Independent workspace: do not join the rust/ CLI workspace.
+[workspace]
+
+[lib]
+name = "cybercode_gui_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[[bin]]
+name = "cybercode-gui"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+tokio = { version = "1", features = ["time"] }
+open = "5"
+rand = "0.8"

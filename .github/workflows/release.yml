@@ -55,6 +55,18 @@ jobs:
       - name: Build release binary
         run: cargo build --release -p rusty-claude-cli
 
+      - name: Smoke test binary (help, login usage, builtin HyperFrames skills)
+        shell: bash
+        run: |
+          BIN="target/release/${{ matrix.bin }}"
+          "$BIN" --help | grep -q "cybercode login"
+          "$BIN" --help | grep -q "cybercode image"
+          "$BIN" skills | tee skills.txt
+          grep -qi "hyperframes" skills.txt
+          test -f "$HOME/.claw/skills/hyperframes/SKILL.md"
+          test -f "$HOME/.claw/skills/hyperframes-core/SKILL.md"
+          echo "smoke ok: $(uname -s)"
+
       - name: Package artifact and checksum
         shell: bash
         run: |

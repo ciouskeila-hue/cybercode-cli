@@ -15,6 +15,7 @@
     clippy::unused_self
 )]
 mod init;
+mod hyperframes;
 mod l0veyou;
 mod input;
 mod interrupt;
@@ -1025,6 +1026,7 @@ fn plugin_load_failure_json(failure: &plugins::PluginLoadFailure) -> Value {
 }
 
 fn run() -> Result<(), Box<dyn std::error::Error>> {
+    hyperframes::ensure_builtin_skills();
     let args: Vec<String> = env::args().skip(1).collect();
     // #824: suppress config deprecation prose warnings to stderr when JSON
     // output mode is active.  Scan the raw argv before parse_args so the

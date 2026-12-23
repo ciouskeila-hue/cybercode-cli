@@ -1,0 +1,1 @@
+{"$schema":"../gen/schemas/desktop-schema.json","description":"CyberCode main window capabilities","identifier":"default","permissions":["core:default"],"windows":["main"]}
